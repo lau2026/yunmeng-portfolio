@@ -556,6 +556,12 @@ article figure{margin:0}
 .typeBox{display:grid;min-width:0;align-items:center;grid-template-columns:minmax(0,1fr)}
 .typeBox>.fixedText{grid-area:1/1;min-width:0}
 .typeBox>.fixedText[aria-hidden]{visibility:hidden;user-select:none;pointer-events:none}
+/* Preserve both translations' line measurements on the English cover. This
+   is a subset of YMHei with the same outlines and advances. Keep the full
+   face as a fallback when a new project introduces additional characters. */
+@font-face{font-family:YMHomeHan;src:url(/yunmeng-portfolio/fonts/HomeHan.woff2) format('woff2');font-display:swap}
+.folio:lang(en):not(:has(>dialog)) :is(.mast,.track) .typeBox>.fixedText[aria-hidden]:lang(zh),
+.folio:lang(en):not(:has(>dialog)) .mast .lang .fixedText:lang(zh){font-family:YMSans,YMHomeHan,YMHei,"PingFang SC",sans-serif}
 .about .typeBox{text-align:center}
 :lang(zh):is(.mast,.bar,.bar .lang,.mast .lang,.options button,.skip){
  font-family:var(--sans);font-weight:400;letter-spacing:.04em

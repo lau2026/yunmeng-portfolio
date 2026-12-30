@@ -264,7 +264,9 @@ dialog[data-book-entry]{pointer-events:none;touch-action:none;overflow:hidden;bo
 .hero{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto minmax(0,1fr);text-align:left;position:absolute;inset:0;width:100%;height:100%;overflow:hidden;border-radius:1.15cqw;box-shadow:0 .12cqw .24cqw #00000012,0 1.35cqw 3.2cqw -1.35cqw #14061533;transition:transform .35s cubic-bezier(.16,.76,.35,1);transform-origin:center}
 .credit,.note{display:flex;align-items:center;justify-content:space-between;gap:2cqw;padding:0 var(--gutter);width:100%;flex:1}
 .credit{padding-bottom:.45cqw}
-.projecttitle{font:normal 7.26cqw/1.03 var(--serif);letter-spacing:-.035em;text-wrap:balance}
+/* One line box across both scripts, even where long titles use a smaller face. */
+.projecttitle{font:normal 7.26cqw/7.478cqw var(--serif);letter-spacing:-.035em;text-wrap:balance}
+.projecttitle .offWorld{display:block}
 .projecttitle:lang(zh){font:350 4.85cqw/7.478cqw var(--cn-title);letter-spacing:.035em}
 .leaf[data-id="evidence-based-design"] .projecttitle:lang(en){font-size:4.58cqw}
 .leaf[data-id="times-hq"] .projecttitle:lang(en),.leaf[data-id="huayuanwu"] .projecttitle:lang(en){font-size:6.3cqw}
@@ -272,7 +274,8 @@ dialog[data-book-entry]{pointer-events:none;touch-action:none;overflow:hidden;bo
 .meta time{font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:.005em}
 .note{font-size:1.91cqw;line-height:1.63;letter-spacing:.025em;text-wrap:balance}
 .note .fixedText:lang(en){line-height:1.38;font-size:1.89cqw;letter-spacing:-.018em}
-.note>span{max-width:77cqw}
+/* Reserve the longest caption at each breakpoint so its first line stays put. */
+.note>span{max-width:77cqw;min-height:5.9cqw}
 .note svg{width:6.2cqw;height:6.2cqw;flex:none;margin-right:-.7cqw;transition:transform .28s ease-out}
 @media(hover:hover){
  .hero:hover .note svg{transform:translate(.42cqw,-.42cqw)}
@@ -288,6 +291,7 @@ dialog[data-book-entry]{pointer-events:none;touch-action:none;overflow:hidden;bo
  .projecttitle:lang(zh){font-size:5.34cqw}
  .meta{font-size:2.15cqw}
  .note,.note .fixedText:lang(en){font-size:2.55cqw}
+ .note>span{min-height:10.6cqw}
 }
 @media(max-width:670px) and (orientation:portrait){
  .stage{--frame:min(91vw,68svh);--h:calc(var(--frame)*1.11);--gutter:4.7cqw}
@@ -297,13 +301,18 @@ dialog[data-book-entry]{pointer-events:none;touch-action:none;overflow:hidden;bo
  .hero{border-radius:2.25cqw}
  .credit{flex-direction:column-reverse;align-items:flex-start;justify-content:center;gap:2.5cqw}
  .projecttitle:lang(zh){font-size:7.12cqw;line-height:10.918cqw}
- .projecttitle:lang(en){font-size:10.6cqw}
+ .projecttitle:lang(en){font-size:10.6cqw;line-height:10.918cqw}
  .leaf[data-id="evidence-based-design"] .projecttitle:lang(en){font-size:5.64cqw}
  .leaf[data-id="times-hq"] .projecttitle:lang(en),.leaf[data-id="huayuanwu"] .projecttitle:lang(en){font-size:7.58cqw}
- .meta{flex-direction:row;justify-content:space-between;width:100%;font-size:3.11cqw}
+ /* The location needs more room than the date. Keep the same three
+    anchors for single dates, ranges, and either language. */
+ .hero .credit .meta{display:grid;grid-template-columns:minmax(0,30fr) minmax(0,35fr) minmax(0,35fr);align-items:baseline;width:100%;gap:0;font-size:2.96cqw}
+ .hero .credit .meta time{justify-self:start;transform-origin:center}
+ .hero .meta>span:first-of-type{justify-self:center}
+ .hero .meta>span:last-child{justify-self:end}
  .note,.note .fixedText:lang(en){font-size:3.68cqw;line-height:1.6}
  .note .fixedText:lang(en){line-height:1.35}
- .note>span{max-width:78cqw}
+ .note>span{max-width:78cqw;min-height:20cqw}
  .note svg{width:9cqw;height:9cqw}
  .schedule table{font-size:12px}
  .schedule th:first-child{width:26%}
@@ -448,7 +457,7 @@ article figure{margin:0}
 .headline h1 .fixedText{font:normal var(--title)/1.02 var(--serif);letter-spacing:-.042em;text-wrap:balance}
 .headline h1 .fixedText:lang(zh){font:350 var(--title)/1.28 var(--cn-title);letter-spacing:.035em}
 :is(.leaf,.lead):is([data-id="waves-of-rice"],[data-project="waves-of-rice"],[data-id="mountain-echoes"],[data-project="mountain-echoes"],[data-id="dual-level-streets"],[data-project="dual-level-streets"]) :is(h1,.projecttitle):lang(zh){letter-spacing:.065em}
-.leaf[data-id="evidence-based-design"] .projecttitle:lang(zh){font-size:4.04cqw;line-height:4.717cqw;letter-spacing:.013em}
+.leaf[data-id="evidence-based-design"] .projecttitle:lang(zh){font-size:4.04cqw;letter-spacing:.013em}
 .lead[data-project="evidence-based-design"] h1 .fixedText:lang(en){font-size:clamp(41px,5.6vw,101px)}
 :is(.chapterHead,.feature,.plates,.schedule,.cvGroup) h2 .fixedText{
  color:inherit;font:normal var(--section)/1.08 var(--serif);
@@ -508,7 +517,7 @@ article figure{margin:0}
  .cvGroup.awards h3{font-size:15px}
 }
 @media(max-width:670px) and (orientation:portrait){
- .leaf[data-id="evidence-based-design"] .projecttitle:lang(zh){font-size:5.52cqw;line-height:5.81cqw}
+ .leaf[data-id="evidence-based-design"] .projecttitle:lang(zh){font-size:5.52cqw}
  .mast:lang(zh){letter-spacing:.012em}
  .next small{flex:0 0 100%}
 }
@@ -647,7 +656,6 @@ h2,h3{color:inherit;letter-spacing:normal;font-size:inherit;font-weight:400}
 .cvGroup:not(.awards,.practice) .cvDate{transform:none}
 @media(max-width:730px){.headline .kind{margin-left:0}}
 @media(max-width:670px) and (orientation:portrait){
- .leaf:is([data-id="times-hq"],[data-id="huayuanwu"]) .projecttitle:lang(zh){line-height:7.81cqw}
  .credit{min-height:0}
 }
 
@@ -663,9 +671,6 @@ h2,h3{color:inherit;letter-spacing:normal;font-size:inherit;font-weight:400}
 .facts>span:last-child>.typeBox+.typeBox{margin-top:.42em;color:#60615f}
 .hero .meta>span:last-child{letter-spacing:-.012em}
 .hero .meta>span:last-child:lang(zh){letter-spacing:.025em}
-@media(max-width:670px) and (orientation:portrait){
- .leaf[data-id="xingyue-bay"] .meta{font-size:2.97cqw}
-}
 /* Source drawings preserve their native proportions. */
 .chapter{--joint:clamp(10px,1.35vw,25px)}
 .scene,.motionGrid{display:grid;gap:var(--joint);align-items:center}
@@ -803,7 +808,6 @@ dialog:has(.resume) .bar{background:var(--paper)}
 .monthRange time{display:inline-block;min-width:6.55ch;text-align:left}
 @media(min-width:541px){.practice .cvVersion{grid-template-columns:max(24%,9.1em) minmax(0,1fr)}}
 @media(max-width:540px){.practice .cvDate{display:block;margin-bottom:7px}.practice .monthRange{display:inline-block}}
-@media(max-width:400px) and (orientation:portrait){.hero .meta{font-size:2.96cqw}}
 
 
 .wash{display:none}

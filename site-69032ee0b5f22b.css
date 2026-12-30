@@ -1253,6 +1253,11 @@ dialog:focus{outline:none}
 .sequenceName{grid-area:1/1}
 .processPlate>.plate{position:absolute;inset:0;overflow:hidden;height:100%;width:100%;display:grid;align-items:center}
 .processPlate>.plate img{max-height:100%;object-fit:contain}
+/* Keep the whole annotated still in the animation window before the first frame. */
+@media screen and (prefers-reduced-motion:no-preference){
+ .processPlate>.plate:has(.annotated){container-type:size;grid-template-columns:minmax(0,1fr)}
+ .processPlate>.plate .annotated{width:min(100%,var(--fit));justify-self:center}
+}
 .processPlate[data-loop]>.plate{opacity:0}
 .processPlate:has(.plate:focus-visible){outline:3px solid #426bff;outline-offset:4px}
 .processPlate[data-loop] .sequenceLoop{opacity:1}

@@ -526,7 +526,7 @@ article figure{margin:0}
 /* Use the image as the alignment line for the cover title, notes and credits. */
 .hero>.print{width:calc(100% - 2 * var(--gutter));margin-inline:var(--gutter);align-self:center;aspect-ratio:2;height:auto}
 .hero .meta{gap:.26cqw;line-height:1.19;letter-spacing:-.02em}
-.meta span,.note>span{color:color-mix(in srgb,currentColor 86%,transparent)}
+.meta>span,.note>span{color:color-mix(in srgb,currentColor 86%,transparent)}
 .hero[data-light] .meta span,.hero[data-light] .note>span{color:inherit}
 .meta time,.facts>span:first-of-type,.cvDate{display:inline-block;transform:skewX(-11deg);transform-origin:center}
 .meta time{font-variant-numeric:tabular-nums;letter-spacing:-.025em}
@@ -670,6 +670,17 @@ h2,h3{color:inherit;letter-spacing:normal;font-size:inherit;font-weight:400}
 
 .facts>span:last-child>.typeBox+.typeBox{margin-top:.42em;color:#60615f}
 .hero .meta>span:last-child{letter-spacing:-.012em}
+.hero .cardTopics>span{letter-spacing:inherit}
+.cardTopics>span+span::before{content:" · "}
+@media(min-width:671px) and (max-aspect-ratio:1/1){
+ .hero .meta:lang(en){font-size:1.93cqw}
+}
+@media(max-width:670px) and (orientation:portrait){
+ /* Keep the first line on the date baseline, including single-topic cards. */
+ .hero .credit .meta{min-height:7.5cqw}
+ .hero .cardTopics{display:grid;justify-items:center;row-gap:.45cqw}
+ .cardTopics>span+span::before{content:none}
+}
 .hero .meta>span:last-child:lang(zh){letter-spacing:.025em}
 /* Source drawings preserve their native proportions. */
 .chapter{--joint:clamp(10px,1.35vw,25px)}

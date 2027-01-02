@@ -403,7 +403,10 @@ article{--section-space:96px;--chapter-space:72px;--head-inset:28px;--title-gap:
 .story .fixedText:lang(zh){line-height:1.92;letter-spacing:.018em;text-wrap:pretty}
 @media(max-width:730px){
  .chapterHead,.feature>div{display:block}
- .chapterHead{padding-right:42px}
+ /* Only the title shares a line with the zoom button. */
+ .chapterHead{padding-right:0}
+ .chapterHead>div{padding-right:42px}
+ .chapterHead p,.feature p,.story{max-width:none}
  .character p{margin-top:16px}
  .chapterHead p,.feature p{margin-top:var(--title-gap)}
  .inspect{top:12px;bottom:auto;width:35px;height:35px}
@@ -499,7 +502,9 @@ article{--section-space:96px;--chapter-space:72px;--head-inset:28px;--title-gap:
 .chapterHead h2+h3{margin-top:var(--title-gap)}
 .chapterHead p{color:#444}
 .plates>h2+div{margin-top:var(--text-media-gap)}
-.lead[data-project="xingyue-bay"]~.plates .pair{max-width:calc(1230px + var(--photo-gap));margin-inline:auto}
+/* A size-limited photo set and its headings share the same outer edges. */
+.plates{margin-inline:auto;max-width:calc(var(--pair-width,100%) + var(--photo-gap))}
+.lead[data-project="xingyue-bay"]~.plates{max-width:calc(1230px + var(--photo-gap))}
 .plates h3{margin-bottom:var(--caption-gap)}
 .schedule h3{font-size:clamp(16px,1.38vw,23px)}
 .facts{font-size:var(--detail);color:#595955;line-height:1.6;column-gap:2.6vw;row-gap:10px}
@@ -1364,10 +1369,11 @@ dialog:focus{outline:none}
 .studyBody .studyChoices button{text-align:left}
 .comparisonImages,.plates .comparisonImages.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--photo-gap);margin:0;align-items:start}
 .comparisonFrame{min-width:0}
+.plates .comparisonFrame>div{margin-inline:auto;max-width:var(--frame-native)}
+.plates .pair[data-solo] .comparisonFrame>div{max-width:min(var(--frame-native),var(--frame-fit))}
 @media(min-width:731px){
  .plates .pair:not([data-solo]){
   grid-template-columns:var(--pair-columns,1fr);
-  max-width:calc(var(--pair-width,100%) + var(--photo-gap));margin-inline:auto;
   align-items:end
  }
 }

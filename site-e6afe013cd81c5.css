@@ -489,6 +489,7 @@ article{--section-space:96px;--chapter-space:72px;--head-inset:28px;--title-gap:
 :is(.leaf,.lead):is([data-id="waves-of-rice"],[data-project="waves-of-rice"],[data-id="mountain-echoes"],[data-project="mountain-echoes"],[data-id="dual-level-streets"],[data-project="dual-level-streets"]) :is(h1,.projecttitle):lang(zh){letter-spacing:.065em}
 .leaf[data-id="evidence-based-design"] .projecttitle:lang(zh){font-size:4.04cqw;letter-spacing:.013em}
 .headline h1 .titlePhrase{white-space:nowrap}
+.headline h1 .digits{margin-inline:0}
 :is(.chapterHead,.feature,.plates,.schedule,.cvGroup) h2 .fixedText{
  color:inherit;font:normal var(--section)/1.08 var(--serif);
  letter-spacing:-.026em;text-wrap:balance

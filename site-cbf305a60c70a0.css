@@ -1226,20 +1226,14 @@ dialog:focus{outline:none}
 /* Photo captions use the same type scale in every column and in the viewer.
    Drawing labels and leaders stay in the original SVG coordinate system. */
 .photoLabel{
- position:absolute;left:0;bottom:0;isolation:isolate;pointer-events:none;
- max-width:100%;padding:.72em .9em;
+ position:absolute;left:0;bottom:0;pointer-events:none;
+ max-width:100%;padding:.46em .82em;background:rgba(17,17,17,.66);
  color:#fff;font:500 clamp(12px,.96vw,14px)/1.35 var(--sans);
  font-variant-numeric:tabular-nums;letter-spacing:.025em;text-align:left;
- text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 1px 3px #0009
+ text-wrap:balance;overflow-wrap:anywhere
 }
-.fieldPhotos .photoLabel{padding-inline:min(.9em,5%)}
+@media(max-width:759px){.fieldPhotos .photoLabel{padding-inline:.4em}}
 @media(max-width:359px){.photoLabel{font-size:11px}}
-.photoLabel::before{
- content:"";position:absolute;inset:-1.7em -2.8em 0 0;z-index:-1;
- background:linear-gradient(0deg,#0009,transparent);
- -webkit-mask-image:linear-gradient(to left,transparent,#000 3.8em);
- mask-image:linear-gradient(to left,transparent,#000 3.8em)
-}
 .printInk{position:absolute;inset:0;pointer-events:none;filter:brightness(0);-webkit-mask-size:100% 100%;mask-size:100% 100%}
 .printInk picture{display:contents}
 .annotated .printInk img,.zoomscroll:not(.enlarged) .annotated .printInk img{display:block;width:100%!important;height:100%;max-width:none;max-height:none}

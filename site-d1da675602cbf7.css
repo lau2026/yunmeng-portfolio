@@ -353,19 +353,31 @@ html:has(.entering){overflow:hidden;overscroll-behavior:none}
 article figure{margin:0}
 .art,.board{position:relative}
 .board img,.guests img,.finalStudy img,.swatches img{width:100%;height:auto;display:block}
+/* Keep chapter rhythm independent of viewport height and the inactive translation.
+   Photo rows and their captions retain their own spacing. */
+article{--section-space:96px;--chapter-space:72px;--head-inset:28px;--title-gap:20px;--text-media-gap:36px}
+@media(max-width:1099px){
+ article{--section-space:80px;--chapter-space:56px;--head-inset:22px;--title-gap:16px;--text-media-gap:30px}
+}
+@media(max-width:730px){
+ article{--section-space:64px;--chapter-space:48px;--head-inset:18px;--title-gap:12px;--text-media-gap:20px}
+}
 .chapterStream,.feature,.swatches,.plates,.finalStudy{margin-block:clamp(55px,9svh,126px)}
+.lead:has(+ :is(.chapterStream,.plates)) .story,.chapterStream:has(+ .plates),.swatches:has(+ .schedule),.chapter:has(+ .chapter)>.guests{margin-bottom:0}
+.chapterStream,.plates,.schedule,.chapter+.chapter[data-part]{margin-top:var(--section-space)}
+.chapter+.chapter,.chapterStream:has(>.chapter:first-child:not([data-part])){margin-top:var(--chapter-space)}
 .feature{margin-top:0}
-.chapter+.chapter{margin-top:clamp(50px,8svh,118px)}
-.chapterHead,.feature>div{border-top:1px solid #ddd;padding-top:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);gap:6vw;margin-bottom:clamp(25px,4vw,70px)}
+:is(.chapterHead,.feature>div,.plates>h2,.schedule>h2) .fixedText[aria-hidden]{display:none}
+.chapterHead,.feature>div{border-top:1px solid #ddd;padding-top:var(--head-inset);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);column-gap:6vw}
 .chapterHead p,.feature p,.character p{font-size:clamp(16px,1.24vw,21px);line-height:1.74;letter-spacing:.006em;text-wrap:pretty;max-width:36em}
 :is(.chapterHead,.feature,.character) p .fixedText:lang(en){line-height:1.5;letter-spacing:-.006em}
 .inspect{display:grid;place-items:center;width:38px;height:38px;background:#fffffff2;position:absolute;right:0;bottom:0;border:1px solid #ddd;border-radius:50%;cursor:zoom-in;transition:transform .22s}
 .inspect:hover{transform:scale(1.1)}
-.chapterHead{position:relative;align-items:end;padding-right:58px;margin-bottom:clamp(24px,2.5vw,42px)}
+.chapterHead{position:relative;align-items:end;padding-right:58px;margin-bottom:var(--text-media-gap)}
 .movieFrame{display:block;position:relative}
 .feature>.movieFrame{width:min(100%,128svh);margin:auto}
 .film{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#111}
-.feature>div{max-width:min(100%,128svh);margin:auto;border:none}
+.feature>div{max-width:min(100%,128svh);margin:auto;border:none;padding-top:var(--text-media-gap)}
 .guests{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--photo-gap)}
 .guests{width:min(92%,980px);margin:var(--group-gap) auto 7svh}
 .character{display:flex;justify-content:center;gap:6vw;align-items:center;margin-top:var(--photo-gap)}
@@ -381,11 +393,12 @@ article figure{margin:0}
 .next small{white-space:nowrap;font-family:var(--sans)}
 .story .fixedText:lang(zh){line-height:1.92;letter-spacing:.018em;text-wrap:pretty}
 @media(max-width:730px){
- .chapterHead,.feature>div{display:block;padding-top:18px;margin-bottom:18px}
+ .chapterHead,.feature>div{display:block}
  .chapterHead{padding-right:42px}
- .chapterHead p,.feature p,.character p{font-size:15px;margin-top:16px}
+ .chapterHead p,.feature p,.character p{font-size:15px}
+ .character p{margin-top:16px}
+ .chapterHead p,.feature p{margin-top:var(--title-gap)}
  .inspect{top:12px;bottom:auto;width:35px;height:35px}
- .chapter+.chapter{margin-top:48px}
  .finalStudy{grid-template-columns:1fr;gap:18px}
  .swatches figure{min-width:36%}
  .story .fixedText:lang(zh){font-size:17px}
@@ -474,12 +487,10 @@ article figure{margin:0}
 }
 :is(article,.cvGroup) h3 .fixedText{font:500 var(--subhead)/1.4 var(--medium);letter-spacing:-.021em;text-wrap:pretty}
 :is(article,.cvGroup) h3 .fixedText:lang(zh){font:400 var(--subhead)/1.6 var(--sans);letter-spacing:.023em}
-.chapterHead:has(h2),.plates{border-top:1px solid #272724;padding-top:clamp(18px,2.15vw,38px)}
-.chapter+.chapter:has(h2){margin-top:clamp(70px,13svh,166px)}
-.chapterHead h2+h3{margin-top:clamp(16px,1.8vw,30px)}
-.chapterHead h3:only-child{padding-block:4px}
+.chapterHead:has(h2),.plates{border-top:1px solid #272724;padding-top:var(--head-inset)}
+.chapterHead h2+h3{margin-top:var(--title-gap)}
 .chapterHead p{color:#444}
-.plates .pair{margin-top:clamp(20px,2.5vw,48px)}
+.plates>h2+div{margin-top:var(--text-media-gap)}
 .lead[data-project="xingyue-bay"]~.plates .pair{max-width:calc(1230px + var(--photo-gap));margin-inline:auto}
 .plates h3{margin-bottom:var(--caption-gap)}
 .schedule h3{font-size:clamp(16px,1.38vw,23px)}
@@ -515,9 +526,6 @@ article figure{margin:0}
  .lead[data-project="evidence-based-design"] h1 .fixedText:lang(en){font-size:clamp(33px,8.7vw,58px)}
  .facts{padding:17px 0}
  .facts p,.facts p .fixedText:lang(zh){font-size:17px}
- .chapterHead h2+h3{margin-top:12px}
- .chapterHead p,.feature p{margin-top:10px}
- .chapter+.chapter:has(h2){margin-top:63px}
  .identity .name{margin-bottom:16px}
  .cvGroup .fixedText:lang(zh){--section:22px;--subhead:16px}
  .cvGroup.awards h3{font-size:15px}

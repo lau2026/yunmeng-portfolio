@@ -1547,8 +1547,17 @@ dialog:focus{outline:none}
 .contribution h2{font:500 1em/1.64 var(--medium);letter-spacing:0;color:var(--ink)}
 .contribution h2:lang(zh){font-family:var(--sans);letter-spacing:.025em}
 .contribution .typeBox{align-items:start}
-.contribution .fixedText{text-wrap:pretty}
-.contribution .fixedText:lang(zh){text-wrap:balance}
+/* Balance short headings and captions within their existing columns. */
+article :is(.lead,.chapter,.plates,.swatches,.schedule h2) :is(p,h2,h3,figcaption,.sample,.outcome) .fixedText,
+article .scene .readingKey .fixedText,article .workshopViews figcaption{line-break:strict;text-wrap:balance}
+/* Use the full measure for long Chinese paragraphs while protecting their endings. */
+article :is(.chapterHead p,.story>p,.figureNote) .fixedText:lang(zh){text-wrap:pretty}
+article [data-study="20"] .figureNote .fixedText:lang(zh){text-wrap:wrap}
+article .wrapEnd{white-space:nowrap}
+/* Keep "Matching and" on one line in the 84px key column. */
+@media(max-width:325px){
+ article [data-study="225"] .readingKey>span:nth-child(2)>.typeBox:first-child .fixedText:lang(en){word-spacing:-.11em}
+}
 @media(max-width:640px){
  .lead>.contribution{grid-template-columns:minmax(0,1fr);gap:.32em;padding-block:12px 16px}
 }

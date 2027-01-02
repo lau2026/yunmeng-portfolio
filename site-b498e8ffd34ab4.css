@@ -91,7 +91,12 @@ dl{display:grid;grid-template-columns:auto auto;gap:16px;margin:5vh 0;border-top
 .viewer{background:#161616;position:fixed;inset:0;z-index:42;animation:fade .25s;display:grid;grid-template-rows:auto minmax(0,1fr) auto;grid-template-columns:minmax(0,1fr);padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom)}
 dialog:has(.viewer){overflow:hidden}
 .zoomtools{justify-content:center;padding-block:8px;color:white;gap:10px;white-space:nowrap}
-.zoomCaption{padding:12px 5vw 15px;color:#e4e4e1;text-align:center;font:400 clamp(13px,1.05vw,16px)/1.48 var(--sans);letter-spacing:.02em;text-wrap:balance}
+/* Shared metrics for detail copy and captions, including the image viewer. */
+:root{--photo-caption:clamp(13px,1.02vw,17px);--caption-leading:1.52;--project-copy:clamp(16px,1.24vw,21px)}
+@media(max-width:730px){:root{--project-copy:15px}}
+article,article .fixedText{--copy-leading:1.5}
+article:lang(zh),article .fixedText:lang(zh){--copy-leading:1.74}
+.zoomCaption{padding:12px 5vw 15px;color:#e4e4e1;text-align:center;font:400 var(--photo-caption)/var(--caption-leading) var(--sans);letter-spacing:.02em;text-wrap:balance}
 .zoomCaption:lang(en){font-style:italic;letter-spacing:0}
 @media(max-height:500px){.zoomtools,.zoomCaption{padding-block:2px}}
 .zoomtools button{padding:10px}
@@ -369,8 +374,12 @@ article{--section-space:96px;--chapter-space:72px;--head-inset:28px;--title-gap:
 .feature{margin-top:0}
 :is(.chapterHead,.feature>div,.plates>h2,.schedule>h2) .fixedText[aria-hidden]{display:none}
 .chapterHead,.feature>div{border-top:1px solid #ddd;padding-top:var(--head-inset);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.85fr);column-gap:6vw}
-.chapterHead p,.feature p,.character p{font-size:clamp(16px,1.24vw,21px);line-height:1.74;letter-spacing:.006em;text-wrap:pretty;max-width:36em}
-:is(.chapterHead,.feature,.character) p .fixedText:lang(en){line-height:1.5;letter-spacing:-.006em}
+.chapterHead p,.feature p,.character p,.motionGrid p .fixedText,.riceMaterials figcaption>.typeBox:last-child .fixedText{
+ font-size:var(--project-copy);font-weight:400;line-height:var(--copy-leading)
+}
+:is(.chapterHead,.feature,.character) p .fixedText{line-height:var(--copy-leading)}
+.chapterHead p,.feature p,.character p{letter-spacing:.006em;text-wrap:pretty;max-width:36em}
+:is(.chapterHead,.feature,.character) p .fixedText:lang(en){letter-spacing:-.006em}
 .inspect{display:grid;place-items:center;width:38px;height:38px;background:#fffffff2;position:absolute;right:0;bottom:0;border:1px solid #ddd;border-radius:50%;cursor:zoom-in;transition:transform .22s}
 .inspect:hover{transform:scale(1.1)}
 .chapterHead{position:relative;align-items:end;padding-right:58px;margin-bottom:var(--text-media-gap)}
@@ -384,7 +393,7 @@ article{--section-space:96px;--chapter-space:72px;--head-inset:28px;--title-gap:
 .character p{max-width:17em}
 .character>.movieFrame{width:min(46%,45svh);flex:none}
 .character video{width:100%;aspect-ratio:45/56;object-fit:contain;display:block}
-.swatches{display:flex;flex-wrap:wrap;gap:var(--group-gap) var(--photo-gap);margin-inline:auto;max-width:1080px;font-size:.93rem}
+.swatches{display:flex;flex-wrap:wrap;gap:var(--group-gap) var(--photo-gap);margin-inline:auto;max-width:1080px}
 /* Keep equal image heights and exact gutters when samples wrap from three to two. */
 .swatches figure{flex-basis:0;min-width:26%}
 .swatches img{object-fit:contain}
@@ -395,7 +404,6 @@ article{--section-space:96px;--chapter-space:72px;--head-inset:28px;--title-gap:
 @media(max-width:730px){
  .chapterHead,.feature>div{display:block}
  .chapterHead{padding-right:42px}
- .chapterHead p,.feature p,.character p{font-size:15px}
  .character p{margin-top:16px}
  .chapterHead p,.feature p{margin-top:var(--title-gap)}
  .inspect{top:12px;bottom:auto;width:35px;height:35px}
@@ -477,7 +485,7 @@ article{--section-space:96px;--chapter-space:72px;--head-inset:28px;--title-gap:
 .headline h1 .fixedText:lang(zh){font:350 var(--title)/1.28 var(--cn-title);letter-spacing:.035em}
 :is(.leaf,.lead):is([data-id="waves-of-rice"],[data-project="waves-of-rice"],[data-id="mountain-echoes"],[data-project="mountain-echoes"],[data-id="dual-level-streets"],[data-project="dual-level-streets"]) :is(h1,.projecttitle):lang(zh){letter-spacing:.065em}
 .leaf[data-id="evidence-based-design"] .projecttitle:lang(zh){font-size:4.04cqw;letter-spacing:.013em}
-.lead[data-project="evidence-based-design"] h1 .fixedText:lang(en){font-size:clamp(41px,5.6vw,101px)}
+.headline h1 .titlePhrase{white-space:nowrap}
 :is(.chapterHead,.feature,.plates,.schedule,.cvGroup) h2 .fixedText{
  color:inherit;font:normal var(--section)/1.08 var(--serif);
  letter-spacing:-.026em;text-wrap:balance
@@ -521,9 +529,7 @@ article{--section-space:96px;--chapter-space:72px;--head-inset:28px;--title-gap:
  :is(:root,.fixedText):lang(zh){--title:clamp(27px,7.4vw,44px);--section:24px;--subhead:17px}
  .story .fixedText:lang(en){font-size:17px}
  .kind{display:block;margin-top:12px;text-align:start}
- .lead[data-project="evidence-based-design"] h1 .fixedText:lang(zh){font-size:6.8vw;letter-spacing:.016em}
- .lead:is([data-project="times-hq"],[data-project="one-spark"]) h1 .fixedText:lang(zh){font-size:7.6vw}
- .lead[data-project="evidence-based-design"] h1 .fixedText:lang(en){font-size:clamp(33px,8.7vw,58px)}
+ .lead[data-project="evidence-based-design"] h1 .fixedText:lang(zh){letter-spacing:.016em}
  .facts{padding:17px 0}
  .facts p,.facts p .fixedText:lang(zh){font-size:17px}
  .identity .name{margin-bottom:16px}
@@ -680,7 +686,9 @@ h2,h3{color:inherit;letter-spacing:normal;font-size:inherit;font-weight:400}
 .note .fixedText:lang(zh){letter-spacing:.008em;line-height:1.54}
 .note .fixedText:lang(en){letter-spacing:-.018em}
 .note .typeBox{align-items:start}
-.swatches figcaption{line-height:1.55}
+.scene figcaption,.swatches figcaption,.samples .sample .fixedText{
+ font-size:var(--photo-caption);font-weight:400;line-height:var(--caption-leading)
+}
 .swatches figcaption .fixedText:lang(zh){letter-spacing:.025em}
 .swatches figcaption .fixedText:lang(en){letter-spacing:.012em}
 .category .fixedText:lang(zh){font:400 1em/1.35 var(--sans);letter-spacing:.04em}
@@ -709,11 +717,14 @@ h2,h3{color:inherit;letter-spacing:normal;font-size:inherit;font-weight:400}
 :is(.scene,.swatches,.motionGrid) figcaption .typeBox,.sample .typeBox{align-items:start}
 /* Keep the four material samples at the same scale with their names off the photographs. */
 .riceMaterials{display:grid;grid-template-columns:1fr 2.55fr;align-items:start;gap:4vw;margin:var(--group-gap) auto 0;max-width:1440px}
-.riceMaterials figcaption{color:#494a47;font-size:clamp(15px,1.14vw,19px);line-height:1.72;text-wrap:pretty}
+/* Preserve the original em-based spacing on the wrappers. */
+.riceMaterials figcaption{color:#494a47;font-size:clamp(15px,1.14vw,19px);text-wrap:pretty}
 .riceMaterials figcaption>.typeBox{align-items:start}
-.riceMaterials figcaption>.typeBox:first-child{font-size:1.18em;line-height:1.4;color:#151515;font-weight:500;margin-bottom:.7em}
+.riceMaterials figcaption>.typeBox:first-child{font-size:1.18em;color:#151515;margin-bottom:.7em}
+.riceMaterials figcaption>.typeBox:first-child .fixedText{font-size:var(--subhead);font-weight:500;line-height:1.4}
+.riceMaterials figcaption>.typeBox:first-child .fixedText:lang(zh){font-weight:400;line-height:1.6}
 .samples{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--group-gap) var(--photo-gap)}
-.samples .sample{cursor:zoom-in;text-align:left;align-self:start;font-size:clamp(14px,1.06vw,17px);line-height:1.45}
+.samples .sample{cursor:zoom-in;text-align:left;align-self:start;font-size:clamp(14px,1.06vw,17px)}
 .samples .sample picture{display:block;aspect-ratio:4/7;margin-bottom:var(--caption-gap)}
 .samples .sample img{display:block;height:100%;width:100%;object-fit:contain}
 .samples .sample>.typeBox:last-child{font-size:.9em;color:#646660;margin-top:.1em}
@@ -727,7 +738,7 @@ h2,h3{color:inherit;letter-spacing:normal;font-size:inherit;font-weight:400}
 }
 .scene+.motionGrid{margin-top:var(--photo-gap)}
 .scene:has(figcaption)+.motionGrid{margin-top:var(--group-gap)}
-.scene figcaption{grid-column:1/-1;color:#656661;line-height:1.52;font-size:clamp(13px,1.02vw,17px);letter-spacing:.015em}
+.scene figcaption{grid-column:1/-1;color:#656661;letter-spacing:.015em}
 .scene figcaption .fixedText:lang(en){font-style:italic}
 .workshopViews{grid-template-columns:minmax(0,1.462fr) minmax(0,1.5fr);align-items:start;max-width:1960px}
 .workshopViews figcaption:lang(en){font-style:italic}
@@ -775,7 +786,7 @@ button[data-retry]::after{content:attr(data-retry);position:absolute;inset:0;dis
 .motionGrid video{display:block;background:#111;width:100%;aspect-ratio:16/9}
 .motionGrid figure:only-child{grid-column:1/-1;width:min(100%,900px);margin:auto}
 .motionGrid figure:only-child video{aspect-ratio:1100/750}
-.motionGrid p{color:#555752;font-size:clamp(15px,1.12vw,20px);line-height:1.65;margin-top:.42em}
+.motionGrid p{color:#555752;font-size:clamp(15px,1.12vw,20px);margin-top:.42em}
 .hues{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--joint);margin:0;padding:0}
 .hues{margin-top:var(--joint);gap:0;grid-template-columns:repeat(4,1fr);font-size:clamp(12px,1.3vw,20px)}
 .hues span{padding:4vw 1.2vw 1.2vw}
@@ -783,13 +794,12 @@ button[data-retry]::after{content:attr(data-retry);position:absolute;inset:0;dis
 .scene .readingKey{display:grid;column-gap:clamp(16px,3.5vw,66px);row-gap:6px;font-variant-numeric:tabular-nums}
 .scene .readingKey>span{display:grid;grid-template-rows:subgrid;grid-row:span 2;row-gap:6px;align-items:start}
 .scene .readingKey .typeBox{align-items:start}
-.scene .readingKey .fixedText{font:400 var(--detail)/1.5 var(--sans);letter-spacing:.01em;text-wrap:pretty}
-.scene .readingKey .typeBox:last-child .fixedText{color:#343533;font-size:clamp(15px,1.16vw,19px);line-height:1.55}
-.scene .readingKey .typeBox:last-child .fixedText:lang(zh){line-height:1.78}
+.scene .readingKey .fixedText{font:400 var(--photo-caption)/var(--caption-leading) var(--sans);letter-spacing:.01em;text-wrap:pretty}
+.scene .readingKey .typeBox:last-child .fixedText{color:#343533;font-size:var(--project-copy);line-height:var(--copy-leading)}
 @media(max-width:730px){
- .scene .readingKey{grid-template-columns:1fr!important;gap:11px;margin-top:5px}
+ /* Offset the smaller label on the shared baseline to keep the visible caption gap. */
+ .scene .readingKey{grid-template-columns:1fr!important;gap:11px;margin-top:calc(var(--caption-gap) - 4px)}
  .scene .readingKey>span{grid-template-columns:minmax(0,30%) 1fr;grid-template-rows:auto;grid-row:auto;gap:14px;align-items:baseline}
- .scene .readingKey .typeBox:last-child .fixedText{font-size:14px}
 }
 @media(max-width:730px){
  .scene:not(:where(.fieldSurvey *,.assemblyPhotos *,.modelPhotos *)),.motionGrid{grid-template-columns:minmax(0,1fr)!important}
@@ -888,9 +898,8 @@ dialog:has(.resume) .bar{background:var(--paper)}
 }
 
 .figureNote{display:block;max-width:54em;margin-top:.65em;white-space:pre-line;text-wrap:pretty}
-.scene figcaption .figureNote .fixedText{font-style:normal;font-size:clamp(15px,1.13vw,20px);line-height:1.65;color:#353633}
-.scene figcaption .figureNote .fixedText:lang(zh){line-height:1.85;letter-spacing:.015em}
-[data-study="20"] .scene:nth-of-type(3) .figureNote{line-height:2}
+.scene figcaption .figureNote .fixedText{font-style:normal;font-size:var(--project-copy);line-height:var(--copy-leading);color:#353633}
+.scene figcaption .figureNote .fixedText:lang(zh){letter-spacing:.015em}
 .offWorld{font-family:var(--serif);letter-spacing:-.035em;white-space:nowrap}
 
 /* Contact, selected CV and the chronological index */
@@ -1527,9 +1536,9 @@ dialog:focus{outline:none}
 .lead>.contribution{
  grid-template-columns:clamp(7em,11vw,11em) minmax(0,56em);
  column-gap:1.35em;margin:0;padding-block:clamp(15px,1.35vw,22px);
- color:#414240;line-height:1.62
+ color:#414240;line-height:1.64
 }
-.contribution h2{font:500 1em/1.62 var(--medium);letter-spacing:0;color:var(--ink)}
+.contribution h2{font:500 1em/1.64 var(--medium);letter-spacing:0;color:var(--ink)}
 .contribution h2:lang(zh){font-family:var(--sans);letter-spacing:.025em}
 .contribution .typeBox{align-items:start}
 .contribution .fixedText{text-wrap:pretty}
@@ -1541,7 +1550,7 @@ dialog:focus{outline:none}
  .lead .headline{margin-block:14px 12px}
  .lead .facts{padding-block:10px}
  .lead .facts p{margin-bottom:3px}
- .lead>.contribution{padding-block:10px 12px;line-height:1.5}
+ .lead>.contribution{padding-block:10px 12px}
 }
 
 /* Keep the reference and result on a common measure in both languages. */

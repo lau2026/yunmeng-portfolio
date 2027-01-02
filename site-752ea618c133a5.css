@@ -733,7 +733,7 @@ h2,h3{color:inherit;letter-spacing:normal;font-size:inherit;font-weight:400}
 .plate{display:block;width:100%;min-width:0;margin-inline:auto;cursor:zoom-in}
 .plate img{display:block;height:auto;object-fit:contain}
 .lead .art{margin-inline:auto}
-.swatches figure{min-width:0}
+.swatches figure{min-width:0;justify-self:center}
 .zoomscroll{overscroll-behavior:contain}
 /* Fail in place. Keep the same media geometry and leave the native controls,
    the caption and the gallery navigation available. */
@@ -1345,6 +1345,13 @@ dialog:focus{outline:none}
 .studyBody .studyChoices button{text-align:left}
 .comparisonImages,.plates .comparisonImages.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--joint,1.8vw);margin:0;align-items:start}
 .comparisonFrame{min-width:0}
+@media(min-width:731px){
+ .plates .pair:not([data-solo]){
+  grid-template-columns:var(--pair-columns,1fr);
+  max-width:calc(var(--pair-width,100%) + 1.8vw);margin-inline:auto;
+  align-items:end
+ }
+}
 .comparisonFrame:not([data-visible]){display:none}
 .comparisonImages[data-solo]{grid-template-columns:1fr;gap:0}
 .comparisonImages[data-solo] .comparisonFrame[data-visible]{animation:studyReveal .32s both}
